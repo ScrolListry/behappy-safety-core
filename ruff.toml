@@ -1,0 +1,11 @@
+target-version = "py311"
+
+# Vendored interpreters and virtualenvs are third-party code. `.python/` is a
+# self-contained CPython copied into the repo so agent sandboxes (which are
+# rooted at the workspace and cannot reach an interpreter outside it) can run
+# the suite - see AGENTS.md. Without this, `ruff check .` reports ~9,600 errors
+# from the standard library and drowns the real ones.
+extend-exclude = [".python", ".venv", "venv"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I"]
